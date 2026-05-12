@@ -58,6 +58,30 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 ```
 Your answer...
 ```
+Architecture 1 — Overwrite the Address (SCD Type 1)
+
+CUSTOMER_ADDRESS (Type 1) --> This design keeps only the current address.If a customer moves, the old address is lost.
+customer_id (PK, FK → CUSTOMER)
+street
+city
+province
+postal_code
+country
+
+
+Architecture 2 — Retain Address History (SCD Type 2):
+CUSTOMER_ADDRESS (Type 2) --> This design keeps every version of a customer’s address over time
+customer_address_id (PK)
+customer_id (FK → CUSTOMER)
+street
+city
+province
+postal_code
+country
+start_date
+end_date
+is_current
+
 
 ***
 
